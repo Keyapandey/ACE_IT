@@ -1,6 +1,6 @@
-# Planora 📱
+# ACE IT 📱
 
-Planora is an emotionally intelligent productivity platform — one that doesn't just 
+Ace It is an emotionally intelligent productivity platform — one that doesn't just 
 track what you need to do, but pays attention to how you're feeling while you do it. 
 Most productivity apps treat every day the same. Planora doesn't. It personalizes 
 your experience based on your mood, helping you stay consistent without burning out.
