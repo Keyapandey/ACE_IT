@@ -2,7 +2,7 @@
     <gradient
         android:type="sweep"
         android:useLevel="false"
-        android:startColor="#B39DDB"
+        android:startColor="?attr/moodAccent"
         android:centerColor="#64B5F6"
         android:endColor="#81C784"/>
 </shape>

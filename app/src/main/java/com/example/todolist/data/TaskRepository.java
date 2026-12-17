@@ -155,7 +155,7 @@ public class TaskRepository {
     private static final String KEY_PRODUCTIVITY_THEME = "productivity_theme";
 
     public String getProductivityTheme() {
-        return prefs.getString(KEY_PRODUCTIVITY_THEME, THEME_FOCUS);
+        return prefs.getString(KEY_PRODUCTIVITY_THEME, "default");
     }
 
     public void setProductivityTheme(String theme) {

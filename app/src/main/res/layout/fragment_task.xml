@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000">
+    android:background="@color/bg">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -20,7 +20,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Focus Mode"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/text"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:gravity="center"
@@ -49,7 +49,7 @@
                         android:layout_weight="1"
                         android:layout_height="wrap_content"
                         android:text="No Group"
-                        android:textColor="#B39DDB"
+                        android:textColor="?attr/moodAccent"
                         android:background="@drawable/group_bg"
                         android:paddingLeft="8dp"
                         android:paddingRight="8dp"
@@ -69,7 +69,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="No task selected"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/text"
                     android:textSize="18sp"
                     android:layout_marginTop="4dp"/>
 
@@ -102,7 +102,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:text="25:00"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/text"
                     android:textSize="32sp"
                     android:textStyle="bold"
                     android:gravity="center"/>
@@ -152,7 +152,7 @@
 
                     <TextView
                         android:text="Sessions Today"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/text"
                         android:textSize="16sp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -165,7 +165,7 @@
                         android:layout_height="wrap_content"
                         android:text="0"
                         android:gravity="center"
-                        android:textColor="#AAAAAA"
+                        android:textColor="@color/text_secondary"
                         android:textSize="30sp"/>
                 </LinearLayout>
 
@@ -182,7 +182,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Focus Time"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/text"
                         android:textSize="16sp"
                         android:layout_marginLeft="6dp"
                         android:layout_marginTop="4dp"/>
@@ -193,7 +193,7 @@
                         android:id="@+id/txtFocusTime"
                         android:text="0"
                         android:gravity="center"
-                        android:textColor="#AAAAAA"
+                        android:textColor="@color/text_secondary"
                         android:textSize="30sp"/>
                 </LinearLayout>
             </LinearLayout>

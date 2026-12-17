@@ -15,4 +15,10 @@
     <color name="home_greeting">#E5D9FF</color>
     <color name="home_option">#F0EDFA</color>
     <color name="home_response">#EDE5FF</color>
+    <color name="nav_bg">#E5D9FF</color>
+
+    <color name="purple_soft">#E5D9FF</color>  <color name="purple_card">#F0EDFA</color>
+    <color name="red_soft">#FFD6D6</color>     <color name="red_card">#FFEDED</color>
+    <color name="green_soft">#D4EDD5</color>   <color name="green_card">#ECF7ED</color>
+    <color name="blue_soft">#D3E7FB</color>    <color name="blue_card">#EBF4FD</color>
 </resources>

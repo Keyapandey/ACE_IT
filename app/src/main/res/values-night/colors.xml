@@ -16,5 +16,11 @@
     <color name="home_greeting">#33266B</color>
     <color name="home_option">#242232</color>
     <color name="home_response">#2B2340</color>
+    <color name="nav_bg">#111111</color>
+
+    <color name="purple_soft">#33266B</color>  <color name="purple_card">#242232</color>
+    <color name="red_soft">#5C2222</color>     <color name="red_card">#2E1E1E</color>
+    <color name="green_soft">#1F4A23</color>   <color name="green_card">#1C2A1D</color>
+    <color name="blue_soft">#1B3F63</color>    <color name="blue_card">#1B2633</color>
 
 </resources>

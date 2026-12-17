@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -24,12 +25,20 @@ public class MainActivity extends AppCompatActivity {
     private NavController navController;
 
     private ImageButton btnHome, btnTask, btnCalendar, btnReport;
+    private static String pendingMood;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         applySavedTheme();
+
+        String mood = ThemeManager.getCurrentTheme(this);
+        int style = R.style.Mood_Default;
+        if (mood.equals(ThemeManager.FOCUS)) style = R.style.Mood_Focus;
+        else if (mood.equals(ThemeManager.CALM)) style = R.style.Mood_Calm;
+        else if (mood.equals(ThemeManager.PRODUCTIVE)) style = R.style.Mood_Productive;
+        getTheme().applyStyle(style, true);
 
         setContentView(R.layout.activity_main);
 
@@ -119,6 +128,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Apply theme when the activity first opens
         applyCurrentProductivityTheme();
+
     }
 
     // ---------------------------------------------------------
@@ -187,6 +197,18 @@ public class MainActivity extends AppCompatActivity {
     // ---------------------------------------------------------
 
     private void applyCurrentProductivityTheme() {
+        if (pendingMood != null) {
+            View overlay = addMoodOverlay(pendingMood);
+            pendingMood = null;
+
+            overlay.animate()
+                    .alpha(0f)
+                    .setStartDelay(200)
+                    .setDuration(500)
+                    .withEndAction(() ->
+                            ((android.view.ViewGroup) overlay.getParent())
+                                    .removeView(overlay));
+        }
 
         boolean isLight =
                 TaskRepository.getInstance(this).isLightMode();
@@ -219,6 +241,10 @@ public class MainActivity extends AppCompatActivity {
             secondaryTextColor =
                     ThemeManager.getSecondaryTextColor(this);
         }
+
+        accentColor = com.google.android.material.color.MaterialColors
+                .getColor(this, R.attr.moodAccent, 0);
+
 
         // System bars
         getWindow().setStatusBarColor(Color.BLACK);
@@ -330,5 +356,57 @@ public class MainActivity extends AppCompatActivity {
                 );
             }
         }
+    }
+    private View addMoodOverlay(String mood) {
+        FrameLayout content = findViewById(android.R.id.content);
+        View overlay = getLayoutInflater()
+                .inflate(R.layout.overlay_mood, content, false);
+        TextView quote = overlay.findViewById(R.id.txtQuote);
+
+        if (mood.equals(ThemeManager.CALM)) {
+            overlay.setBackgroundColor(Color.rgb(46, 125, 50));
+            quote.setText("Breathe. There's no rush.");
+        } else if (mood.equals(ThemeManager.PRODUCTIVE)) {
+            overlay.setBackgroundColor(Color.rgb(21, 101, 192));
+            quote.setText("Start small, keep going.");
+        } else {
+            overlay.setBackgroundColor(Color.rgb(198, 40, 40));
+            quote.setText("One thing at a time.");
+        }
+
+        content.addView(overlay);
+        return overlay;
+    }
+
+    public void playMoodTransition(View source, String mood) {
+        if (findViewById(R.id.moodOverlay) != null) return; // already playing
+
+        View overlay = addMoodOverlay(mood);
+
+        // centre of the tapped box
+        int[] pos = new int[2];
+        source.getLocationInWindow(pos);
+        int x = pos[0] + source.getWidth() / 2;
+        int y = pos[1] + source.getHeight() / 2;
+
+        overlay.post(() -> {
+            float radius = (float) Math.hypot(overlay.getWidth(), overlay.getHeight());
+            android.view.ViewAnimationUtils
+                    .createCircularReveal(overlay, x, y, 0, radius)
+                    .setDuration(500)
+                    .start();
+        });
+
+        Runnable finish = () -> {
+            pendingMood = mood;
+            changeProductivityTheme(mood);
+        };
+        overlay.postDelayed(finish, 2000);
+
+        overlay.setOnClickListener(v -> { // tap to skip
+            overlay.setOnClickListener(null);
+            overlay.removeCallbacks(finish);
+            finish.run();
+        });
     }
 }

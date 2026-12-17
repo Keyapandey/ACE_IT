@@ -1,4 +1,5 @@
 package com.example.todolist.ui.task;
+import androidx.core.content.ContextCompat;
 
 import android.graphics.Color;
 import android.os.Bundle;
@@ -102,7 +103,7 @@ public class TaskFragment extends Fragment {
         for (Task t : viewModel.getTasks().getValue() != null ? viewModel.getTasks().getValue() : new java.util.ArrayList<Task>()) {
             TextView row = new TextView(requireContext());
             row.setText(t.getTitle());
-            row.setTextColor(Color.WHITE);
+            row.setTextColor(ContextCompat.getColor(requireContext(), R.color.text));
             row.setTextSize(18);
             row.setPadding(10, 10, 10, 10);
 

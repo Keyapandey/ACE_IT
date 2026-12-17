@@ -1,4 +1,5 @@
 package com.example.todolist.ui.calendar;
+import androidx.core.content.ContextCompat;
 
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -100,7 +101,7 @@ public class CalendarFragment extends Fragment {
 
         TextView taskText = new TextView(requireContext());
         taskText.setText(text);
-        taskText.setTextColor(Color.WHITE);
+        taskText.setTextColor(ContextCompat.getColor(requireContext(), R.color.text));
         taskText.setTextSize(16);
 
         LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(
@@ -127,7 +128,7 @@ public class CalendarFragment extends Fragment {
                 LinearLayout.LayoutParams.MATCH_PARENT, 1);
         dividerParams.setMargins(0, 6, 0, 6);
         divider.setLayoutParams(dividerParams);
-        divider.setBackgroundColor(Color.parseColor("#2A2A2A"));
+        divider.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.divider));
         layoutMonthGoals.addView(divider);
     }
 }
