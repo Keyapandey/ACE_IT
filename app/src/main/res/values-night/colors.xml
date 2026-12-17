@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="bg">#000000</color>
+    <color name="surface">#111111</color>
+    <color name="card">#2E245A</color>
+
+    <color name="text">#FFFFFF</color>
+    <color name="text_secondary">#CCCCCC</color>
+
+    <color name="divider">#333333</color>
+
+    <color name="accent">#2E245A</color>
+
+    <!-- Home screen -->
+    <color name="home_greeting">#33266B</color>
+    <color name="home_option">#242232</color>
+    <color name="home_response">#2B2340</color>
+
+</resources>

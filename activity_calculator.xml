@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#FFFFFF"
+    tools:context=".Calculator">
+
+  <TextView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:text="Calculator"
+      android:textSize="28sp"
+      android:gravity="center"
+      android:textStyle="bold"
+      android:textColor="#F80B26"
+    />
+  <EditText
+      android:id="@+id/number1ET"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:hint="Enter first number"
+      android:textColorHint="@color/black"
+      android:textColor="@color/black"
+      android:layout_marginRight="30dp"
+      android:layout_marginLeft="30dp"
+      android:layout_marginTop="20dp"
+      android:gravity="center"
+      android:inputType="numberDecimal"
+
+      />
+
+  <EditText
+      android:id="@+id/number2ET"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:hint="Enter second number"
+      android:textColorHint="@color/black"
+      android:textColor="@color/black"
+      android:layout_marginRight="30dp"
+      android:layout_marginLeft="30dp"
+      android:layout_marginTop="20dp"
+      android:gravity="center"
+      android:inputType="numberDecimal"
+      />
+
+  <Button
+      android:id="@+id/calculateBT"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginRight="30dp"
+      android:layout_marginLeft="30dp"
+      android:layout_marginTop="20dp"
+      android:text="Calculate (ADD ONLY)"
+      />
+
+
+  </LinearLayout>

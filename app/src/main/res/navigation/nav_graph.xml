@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.todolist.ui.home.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home"/>
+
+    <fragment
+        android:id="@+id/taskFragment"
+        android:name="com.example.todolist.ui.task.TaskFragment"
+        android:label="Focus"
+        tools:layout="@layout/fragment_task"/>
+
+    <fragment
+        android:id="@+id/calendarFragment"
+        android:name="com.example.todolist.ui.calendar.CalendarFragment"
+        android:label="Calendar"
+        tools:layout="@layout/fragment_calendar"/>
+
+    <fragment
+        android:id="@+id/reportFragment"
+        android:name="com.example.todolist.ui.report.ReportFragment"
+        android:label="Report"
+        tools:layout="@layout/fragment_report"/>
+
+    <fragment
+        android:id="@+id/addFragment"
+        android:name="com.example.todolist.ui.add.AddFragment"
+        android:label="Manage Tasks"
+        tools:layout="@layout/fragment_add"/>
+
+</navigation>

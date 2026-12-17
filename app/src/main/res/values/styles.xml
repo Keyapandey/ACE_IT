@@ -1,0 +1,11 @@
+<resources>
+
+    <style name="CalendarDateText">
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="CalendarWeekText">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+</resources>
